@@ -36,8 +36,11 @@ var _interactor_group := ""
 
 func _enter_tree() -> void:
 	if Engine.is_editor_hint(): return
-	area_entered.connect(_on_area_entered)
-	area_exited.connect(_on_area_exited)
+
+	if not area_entered.is_connected(_on_area_entered):
+		area_entered.connect(_on_area_entered)
+	if not area_exited.is_connected(_on_area_exited):
+		area_exited.connect(_on_area_exited)
 
 	if target == null:
 		target = get_parent()
